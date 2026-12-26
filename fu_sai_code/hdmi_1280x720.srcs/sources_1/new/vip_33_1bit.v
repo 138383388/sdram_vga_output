@@ -1,0 +1,25 @@
+`timescale 1 ps/ 1 ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company:
+// Engineer:
+//
+// Create Date: 05-01-2025 13:44:59
+// Design Name:
+// Module Name: vip_33_1bit
+// Project Name:
+// Target Devices:
+// Tool Versions:
+// Description:
+//
+// Dependencies:
+//
+// Revision:
+// Additional Comments:
+//
+//////////////////////////////////////////////////////////////////////////////////
+
+
+module vip_33_1bit(
+
+    );
+endmodule

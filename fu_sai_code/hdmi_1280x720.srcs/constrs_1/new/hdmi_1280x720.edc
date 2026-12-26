@@ -1,0 +1,762 @@
+create_clock -period 20.000 -name {sys_clk} -waveform {0.000 10.000} [get_ports {sys_clk~I}]
+create_clock -period 17.860 -name {ov6540_pclk} -waveform {0.000 8.930} [get_ports {ov5640_pclk~I}]
+create_generated_clock -name {clk_25m} -source [get_ports {sys_clk~I}] -divide_by 2 -master_clock [get_clocks {sys_clk}] [get_pins {\clk_gen_inst|altpll_component|pll/clk[2]}]
+create_generated_clock -name {clk_125m} -source [get_ports {sys_clk~I}] -multiply_by 5 -divide_by 2 -master_clock [get_clocks {sys_clk}] [get_pins {\clk_gen_inst|altpll_component|pll/clk[0]}]
+set_false_path -from [get_clocks {clk_125m}] -to [get_ports {ov5640_pclk~I}]
+create_debug_core u_ila_0 ila
+set_property C_DATA_DEPTH 1024 [get_debug_cores u_ila_0]
+set_property port_width 1 [get_debug_ports u_ila_0/clk]
+connect_debug_port u_ila_0/clk [get_nets [list sys_clk]]
+set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/Probe0]
+set_property port_width 16 [get_debug_ports u_ila_0/Probe0]
+connect_debug_port u_ila_0/Probe0 [get_nets [list {vga_rgb[0]} {vga_rgb[1]} {vga_rgb[2]} {vga_rgb[3]} {vga_rgb[4]} {vga_rgb[5]} {vga_rgb[6]} {vga_rgb[7]} {vga_rgb[8]} {vga_rgb[9]} {vga_rgb[10]} {vga_rgb[11]} {vga_rgb[12]} {vga_rgb[13]} {vga_rgb[14]} {vga_rgb[15]}]]
+create_debug_port u_ila_0 probe
+set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/Probe1]
+set_property port_width 16 [get_debug_ports u_ila_0/Probe1]
+connect_debug_port u_ila_0/Probe1 [get_nets [list {sdram_dq[0]} {sdram_dq[1]} {sdram_dq[2]} {sdram_dq[3]} {sdram_dq[4]} {sdram_dq[5]} {sdram_dq[6]} {sdram_dq[7]} {sdram_dq[8]} {sdram_dq[9]} {sdram_dq[10]} {sdram_dq[11]} {sdram_dq[12]} {sdram_dq[13]} {sdram_dq[14]} {sdram_dq[15]}]]
+create_debug_port u_ila_0 probe
+set_location_assignment PIN_C7 -to exist_flag_blue
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to exist_flag_blue
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to exist_flag_blue
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to exist_flag_blue
+set_instance_assignment -name SLEW_TYPE SLOW -to exist_flag_blue
+set_location_assignment PIN_B8 -to exist_flag_green
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to exist_flag_green
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to exist_flag_green
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to exist_flag_green
+set_instance_assignment -name SLEW_TYPE SLOW -to exist_flag_green
+set_location_assignment PIN_C8 -to exist_flag_red
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to exist_flag_red
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to exist_flag_red
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to exist_flag_red
+set_instance_assignment -name SLEW_TYPE SLOW -to exist_flag_red
+set_location_assignment PIN_E20 -to hsync
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to hsync
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to hsync
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to hsync
+set_instance_assignment -name SLEW_TYPE SLOW -to hsync
+set_location_assignment PIN_F16 -to led\[0\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to led\[0\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to led\[0\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to led\[0\]
+set_instance_assignment -name SLEW_TYPE SLOW -to led\[0\]
+set_location_assignment PIN_F15 -to led\[1\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to led\[1\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to led\[1\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to led\[1\]
+set_instance_assignment -name SLEW_TYPE SLOW -to led\[1\]
+set_location_assignment PIN_J7 -to led\[2\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to led\[2\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to led\[2\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to led\[2\]
+set_instance_assignment -name SLEW_TYPE SLOW -to led\[2\]
+set_location_assignment PIN_H8 -to led\[3\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to led\[3\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to led\[3\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to led\[3\]
+set_instance_assignment -name SLEW_TYPE SLOW -to led\[3\]
+set_location_assignment PIN_V19 -to ov5640_data\[0\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data\[0\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to ov5640_data\[0\]
+set_location_assignment PIN_Y20 -to ov5640_data\[1\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data\[1\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to ov5640_data\[1\]
+set_location_assignment PIN_P18 -to ov5640_data\[2\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data\[2\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to ov5640_data\[2\]
+set_location_assignment PIN_R17 -to ov5640_data\[3\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data\[3\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to ov5640_data\[3\]
+set_location_assignment PIN_Y19 -to ov5640_data\[4\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data\[4\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to ov5640_data\[4\]
+set_location_assignment PIN_AB19 -to ov5640_data\[5\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data\[5\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to ov5640_data\[5\]
+set_location_assignment PIN_T18 -to ov5640_data\[6\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data\[6\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to ov5640_data\[6\]
+set_location_assignment PIN_P19 -to ov5640_data\[7\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data\[7\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to ov5640_data\[7\]
+set_location_assignment PIN_R19 -to ov5640_href
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_href
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to ov5640_href
+set_location_assignment PIN_K17 -to ov5640_pclk
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_pclk
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to ov5640_pclk
+set_location_assignment PIN_V20 -to ov5640_pwdn
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_pwdn
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to ov5640_pwdn
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to ov5640_pwdn
+set_instance_assignment -name SLEW_TYPE SLOW -to ov5640_pwdn
+set_location_assignment PIN_AB20 -to ov5640_rst_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_rst_n
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to ov5640_rst_n
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to ov5640_rst_n
+set_instance_assignment -name SLEW_TYPE SLOW -to ov5640_rst_n
+set_location_assignment PIN_R16 -to ov5640_vsync
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_vsync
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to ov5640_vsync
+set_location_assignment PIN_L17 -to ov5640_xclk
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_xclk
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to ov5640_xclk
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to ov5640_xclk
+set_instance_assignment -name SLEW_TYPE SLOW -to ov5640_xclk
+set_location_assignment PIN_L4 -to r_sdram_addr\[0\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_addr\[0\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_addr\[0\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_addr\[0\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_addr\[0\]
+set_location_assignment PIN_L3 -to r_sdram_addr\[10\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_addr\[10\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_addr\[10\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_addr\[10\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_addr\[10\]
+set_location_assignment PIN_K1 -to r_sdram_addr\[11\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_addr\[11\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_addr\[11\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_addr\[11\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_addr\[11\]
+set_location_assignment PIN_K2 -to r_sdram_addr\[12\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_addr\[12\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_addr\[12\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_addr\[12\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_addr\[12\]
+set_location_assignment PIN_L6 -to r_sdram_addr\[1\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_addr\[1\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_addr\[1\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_addr\[1\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_addr\[1\]
+set_location_assignment PIN_M5 -to r_sdram_addr\[2\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_addr\[2\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_addr\[2\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_addr\[2\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_addr\[2\]
+set_location_assignment PIN_M4 -to r_sdram_addr\[3\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_addr\[3\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_addr\[3\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_addr\[3\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_addr\[3\]
+set_location_assignment PIN_N3 -to r_sdram_addr\[4\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_addr\[4\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_addr\[4\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_addr\[4\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_addr\[4\]
+set_location_assignment PIN_M7 -to r_sdram_addr\[5\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_addr\[5\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_addr\[5\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_addr\[5\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_addr\[5\]
+set_location_assignment PIN_M3 -to r_sdram_addr\[6\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_addr\[6\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_addr\[6\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_addr\[6\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_addr\[6\]
+set_location_assignment PIN_M1 -to r_sdram_addr\[7\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_addr\[7\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_addr\[7\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_addr\[7\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_addr\[7\]
+set_location_assignment PIN_M2 -to r_sdram_addr\[8\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_addr\[8\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_addr\[8\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_addr\[8\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_addr\[8\]
+set_location_assignment PIN_L1 -to r_sdram_addr\[9\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_addr\[9\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_addr\[9\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_addr\[9\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_addr\[9\]
+set_location_assignment PIN_F1 -to r_sdram_ba\[0\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_ba\[0\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_ba\[0\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_ba\[0\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_ba\[0\]
+set_location_assignment PIN_H2 -to r_sdram_ba\[1\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_ba\[1\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_ba\[1\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_ba\[1\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_ba\[1\]
+set_location_assignment PIN_B1 -to r_sdram_cas_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_cas_n
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_cas_n
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_cas_n
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_cas_n
+set_location_assignment PIN_H1 -to r_sdram_cke
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_cke
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_cke
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_cke
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_cke
+set_location_assignment PIN_J1 -to r_sdram_clk
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_clk
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_clk
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_clk
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_clk
+set_location_assignment PIN_F2 -to r_sdram_cs_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_cs_n
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_cs_n
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_cs_n
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_cs_n
+set_location_assignment PIN_E3 -to r_sdram_dq\[0\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[0\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[0\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[0\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[0\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[0\]
+set_location_assignment PIN_M6 -to r_sdram_dq\[10\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[10\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[10\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[10\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[10\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[10\]
+set_location_assignment PIN_N6 -to r_sdram_dq\[11\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[11\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[11\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[11\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[11\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[11\]
+set_location_assignment PIN_M8 -to r_sdram_dq\[12\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[12\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[12\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[12\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[12\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[12\]
+set_location_assignment PIN_P8 -to r_sdram_dq\[13\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[13\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[13\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[13\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[13\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[13\]
+set_location_assignment PIN_P6 -to r_sdram_dq\[14\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[14\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[14\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[14\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[14\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[14\]
+set_location_assignment PIN_P4 -to r_sdram_dq\[15\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[15\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[15\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[15\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[15\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[15\]
+set_location_assignment PIN_G3 -to r_sdram_dq\[1\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[1\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[1\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[1\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[1\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[1\]
+set_location_assignment PIN_J6 -to r_sdram_dq\[2\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[2\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[2\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[2\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[2\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[2\]
+set_location_assignment PIN_H3 -to r_sdram_dq\[3\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[3\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[3\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[3\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[3\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[3\]
+set_location_assignment PIN_J4 -to r_sdram_dq\[4\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[4\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[4\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[4\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[4\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[4\]
+set_location_assignment PIN_J3 -to r_sdram_dq\[5\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[5\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[5\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[5\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[5\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[5\]
+set_location_assignment PIN_K4 -to r_sdram_dq\[6\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[6\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[6\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[6\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[6\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[6\]
+set_location_assignment PIN_K3 -to r_sdram_dq\[7\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[7\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[7\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[7\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[7\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[7\]
+set_location_assignment PIN_R9 -to r_sdram_dq\[8\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[8\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[8\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[8\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[8\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[8\]
+set_location_assignment PIN_N7 -to r_sdram_dq\[9\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_dq\[9\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_dq\[9\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_dq\[9\]
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_dq\[9\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to r_sdram_dq\[9\]
+set_location_assignment PIN_E1 -to r_sdram_ras_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_ras_n
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_ras_n
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_ras_n
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_ras_n
+set_location_assignment PIN_B2 -to r_sdram_we_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to r_sdram_we_n
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to r_sdram_we_n
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to r_sdram_we_n
+set_instance_assignment -name SLEW_TYPE SLOW -to r_sdram_we_n
+set_location_assignment PIN_H22 -to rgb_tft\[0\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[0\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[0\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[0\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[0\]
+set_location_assignment PIN_K18 -to rgb_tft\[10\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[10\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[10\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[10\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[10\]
+set_location_assignment PIN_L19 -to rgb_tft\[11\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[11\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[11\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[11\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[11\]
+set_location_assignment PIN_K19 -to rgb_tft\[12\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[12\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[12\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[12\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[12\]
+set_location_assignment PIN_J19 -to rgb_tft\[13\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[13\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[13\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[13\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[13\]
+set_location_assignment PIN_J21 -to rgb_tft\[14\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[14\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[14\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[14\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[14\]
+set_location_assignment PIN_G22 -to rgb_tft\[15\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[15\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[15\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[15\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[15\]
+set_location_assignment PIN_N15 -to rgb_tft\[16\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[16\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[16\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[16\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[16\]
+set_location_assignment PIN_T17 -to rgb_tft\[17\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[17\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[17\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[17\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[17\]
+set_location_assignment PIN_P15 -to rgb_tft\[18\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[18\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[18\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[18\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[18\]
+set_location_assignment PIN_N16 -to rgb_tft\[19\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[19\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[19\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[19\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[19\]
+set_location_assignment PIN_H21 -to rgb_tft\[1\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[1\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[1\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[1\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[1\]
+set_location_assignment PIN_P16 -to rgb_tft\[20\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[20\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[20\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[20\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[20\]
+set_location_assignment PIN_M17 -to rgb_tft\[21\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[21\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[21\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[21\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[21\]
+set_location_assignment PIN_M16 -to rgb_tft\[22\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[22\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[22\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[22\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[22\]
+set_location_assignment PIN_N20 -to rgb_tft\[23\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[23\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[23\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[23\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[23\]
+set_location_assignment PIN_H20 -to rgb_tft\[2\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[2\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[2\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[2\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[2\]
+set_location_assignment PIN_E22 -to rgb_tft\[3\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[3\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[3\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[3\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[3\]
+set_location_assignment PIN_F22 -to rgb_tft\[4\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[4\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[4\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[4\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[4\]
+set_location_assignment PIN_C22 -to rgb_tft\[5\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[5\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[5\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[5\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[5\]
+set_location_assignment PIN_D22 -to rgb_tft\[6\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[6\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[6\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[6\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[6\]
+set_location_assignment PIN_D21 -to rgb_tft\[7\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[7\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[7\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[7\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[7\]
+set_location_assignment PIN_N19 -to rgb_tft\[8\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[8\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[8\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[8\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[8\]
+set_location_assignment PIN_M20 -to rgb_tft\[9\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rgb_tft\[9\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to rgb_tft\[9\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to rgb_tft\[9\]
+set_instance_assignment -name SLEW_TYPE SLOW -to rgb_tft\[9\]
+set_location_assignment PIN_D2 -to rx
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to rx
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to rx
+set_location_assignment PIN_R15 -to sccb_scl
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sccb_scl
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sccb_scl
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sccb_scl
+set_instance_assignment -name SLEW_TYPE SLOW -to sccb_scl
+set_location_assignment PIN_P17 -to sccb_sda
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sccb_sda
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sccb_sda
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sccb_sda
+set_instance_assignment -name SLEW_TYPE SLOW -to sccb_sda
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sccb_sda
+set_location_assignment PIN_R4 -to sdram_addr\[0\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr\[0\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_addr\[0\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_addr\[0\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_addr\[0\]
+set_location_assignment PIN_R3 -to sdram_addr\[10\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr\[10\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_addr\[10\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_addr\[10\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_addr\[10\]
+set_location_assignment PIN_AB3 -to sdram_addr\[11\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr\[11\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_addr\[11\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_addr\[11\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_addr\[11\]
+set_location_assignment PIN_AA4 -to sdram_addr\[12\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr\[12\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_addr\[12\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_addr\[12\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_addr\[12\]
+set_location_assignment PIN_T3 -to sdram_addr\[1\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr\[1\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_addr\[1\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_addr\[1\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_addr\[1\]
+set_location_assignment PIN_T4 -to sdram_addr\[2\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr\[2\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_addr\[2\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_addr\[2\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_addr\[2\]
+set_location_assignment PIN_U3 -to sdram_addr\[3\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr\[3\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_addr\[3\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_addr\[3\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_addr\[3\]
+set_location_assignment PIN_T6 -to sdram_addr\[4\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr\[4\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_addr\[4\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_addr\[4\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_addr\[4\]
+set_location_assignment PIN_V3 -to sdram_addr\[5\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr\[5\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_addr\[5\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_addr\[5\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_addr\[5\]
+set_location_assignment PIN_V1 -to sdram_addr\[6\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr\[6\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_addr\[6\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_addr\[6\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_addr\[6\]
+set_location_assignment PIN_Y1 -to sdram_addr\[7\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr\[7\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_addr\[7\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_addr\[7\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_addr\[7\]
+set_location_assignment PIN_Y2 -to sdram_addr\[8\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr\[8\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_addr\[8\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_addr\[8\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_addr\[8\]
+set_location_assignment PIN_AB2 -to sdram_addr\[9\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr\[9\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_addr\[9\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_addr\[9\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_addr\[9\]
+set_location_assignment PIN_T2 -to sdram_ba\[0\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_ba\[0\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_ba\[0\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_ba\[0\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_ba\[0\]
+set_location_assignment PIN_U1 -to sdram_ba\[1\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_ba\[1\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_ba\[1\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_ba\[1\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_ba\[1\]
+set_location_assignment PIN_P2 -to sdram_cas_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_cas_n
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_cas_n
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_cas_n
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_cas_n
+set_location_assignment PIN_N4 -to sdram_cke
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_cke
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_cke
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_cke
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_cke
+set_location_assignment PIN_P3 -to sdram_clk
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_clk
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_clk
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_clk
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_clk
+set_location_assignment PIN_T1 -to sdram_cs_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_cs_n
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_cs_n
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_cs_n
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_cs_n
+set_location_assignment PIN_U6 -to sdram_dq\[0\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[0\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[0\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[0\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[0\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[0\]
+set_location_assignment PIN_W4 -to sdram_dq\[10\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[10\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[10\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[10\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[10\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[10\]
+set_location_assignment PIN_Y3 -to sdram_dq\[11\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[11\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[11\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[11\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[11\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[11\]
+set_location_assignment PIN_Y4 -to sdram_dq\[12\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[12\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[12\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[12\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[12\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[12\]
+set_location_assignment PIN_AB4 -to sdram_dq\[13\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[13\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[13\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[13\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[13\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[13\]
+set_location_assignment PIN_V5 -to sdram_dq\[14\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[14\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[14\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[14\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[14\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[14\]
+set_location_assignment PIN_AA2 -to sdram_dq\[15\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[15\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[15\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[15\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[15\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[15\]
+set_location_assignment PIN_T8 -to sdram_dq\[1\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[1\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[1\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[1\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[1\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[1\]
+set_location_assignment PIN_R7 -to sdram_dq\[2\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[2\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[2\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[2\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[2\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[2\]
+set_location_assignment PIN_R8 -to sdram_dq\[3\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[3\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[3\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[3\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[3\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[3\]
+set_location_assignment PIN_U8 -to sdram_dq\[4\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[4\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[4\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[4\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[4\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[4\]
+set_location_assignment PIN_T7 -to sdram_dq\[5\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[5\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[5\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[5\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[5\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[5\]
+set_location_assignment PIN_P7 -to sdram_dq\[6\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[6\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[6\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[6\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[6\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[6\]
+set_location_assignment PIN_P5 -to sdram_dq\[7\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[7\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[7\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[7\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[7\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[7\]
+set_location_assignment PIN_U4 -to sdram_dq\[8\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[8\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[8\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[8\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[8\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[8\]
+set_location_assignment PIN_W3 -to sdram_dq\[9\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq\[9\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_dq\[9\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_dq\[9\]
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_dq\[9\]
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sdram_dq\[9\]
+set_location_assignment PIN_R1 -to sdram_ras_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_ras_n
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_ras_n
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_ras_n
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_ras_n
+set_location_assignment PIN_P1 -to sdram_we_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_we_n
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_we_n
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to sdram_we_n
+set_instance_assignment -name SLEW_TYPE SLOW -to sdram_we_n
+set_location_assignment PIN_AB12 -to sys_clk
+set_instance_assignment -name IO_STANDARD "3.3V LVCMOS" -to sys_clk
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sys_clk
+set_location_assignment PIN_B18 -to sys_rst_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sys_rst_n
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sys_rst_n
+set_location_assignment PIN_K20 -to tft_clk
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to tft_clk
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to tft_clk
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to tft_clk
+set_instance_assignment -name SLEW_TYPE SLOW -to tft_clk
+set_location_assignment PIN_L15 -to tft_de
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to tft_de
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to tft_de
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to tft_de
+set_instance_assignment -name SLEW_TYPE SLOW -to tft_de
+set_location_assignment PIN_H5 -to tx
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to tx
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to tx
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to tx
+set_instance_assignment -name SLEW_TYPE SLOW -to tx
+set_location_assignment PIN_K8 -to vga_hs
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_hs
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_hs
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_hs
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_hs
+set_location_assignment PIN_A3 -to vga_rgb\[0\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[0\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[0\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[0\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[0\]
+set_location_assignment PIN_G4 -to vga_rgb\[10\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[10\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[10\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[10\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[10\]
+set_location_assignment PIN_F3 -to vga_rgb\[11\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[11\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[11\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[11\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[11\]
+set_location_assignment PIN_G6 -to vga_rgb\[12\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[12\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[12\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[12\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[12\]
+set_location_assignment PIN_E6 -to vga_rgb\[13\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[13\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[13\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[13\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[13\]
+set_location_assignment PIN_G7 -to vga_rgb\[14\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[14\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[14\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[14\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[14\]
+set_location_assignment PIN_F7 -to vga_rgb\[15\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[15\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[15\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[15\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[15\]
+set_location_assignment PIN_A2 -to vga_rgb\[1\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[1\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[1\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[1\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[1\]
+set_location_assignment PIN_F8 -to vga_rgb\[2\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[2\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[2\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[2\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[2\]
+set_location_assignment PIN_G8 -to vga_rgb\[3\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[3\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[3\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[3\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[3\]
+set_location_assignment PIN_C4 -to vga_rgb\[4\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[4\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[4\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[4\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[4\]
+set_location_assignment PIN_D5 -to vga_rgb\[5\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[5\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[5\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[5\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[5\]
+set_location_assignment PIN_E5 -to vga_rgb\[6\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[6\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[6\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[6\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[6\]
+set_location_assignment PIN_D3 -to vga_rgb\[7\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[7\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[7\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[7\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[7\]
+set_location_assignment PIN_E4 -to vga_rgb\[8\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[8\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[8\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[8\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[8\]
+set_location_assignment PIN_F5 -to vga_rgb\[9\]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_rgb\[9\]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_rgb\[9\]
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_rgb\[9\]
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_rgb\[9\]
+set_location_assignment PIN_K7 -to vga_vs
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vga_vs
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vga_vs
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vga_vs
+set_instance_assignment -name SLEW_TYPE SLOW -to vga_vs
+set_location_assignment PIN_F21 -to vsync
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to vsync
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to vsync
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to vsync
+set_instance_assignment -name SLEW_TYPE SLOW -to vsync
+set_location_assignment PIN_C5 -to arm_uart
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to arm_uart
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to arm_uart
+set_instance_assignment -name OPEN_DRAIN_OUTPUT OFF -to arm_uart
+set_instance_assignment -name SLEW_TYPE SLOW -to arm_uart

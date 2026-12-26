@@ -1,0 +1,14 @@
+// The following must be inserted into your Verilog file for this
+// core to be instantiated. Change the instance name and port connections
+// (in parentheses) to your own signal names.
+
+//----------- Begin Cut here for INSTANTIATION Template ---// INST_TAG
+shift_register_1 your_instance_name (
+	.clock(clock),   //input clock
+	.shiftin(shiftin),   //input [7:0]  shiftin
+	.shiftout(shiftout), //output [7:0]  shiftout
+	.clken(clken),   //input clken
+	.taps(taps) //output	[15:0]  taps
+);
+
+// INST_TAG_END ------ End INSTANTIATION Template ---------

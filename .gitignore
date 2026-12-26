@@ -1,0 +1,8 @@
+# Efinix TDS build artifacts
+db/
+incremental_db/
+*.runs/
+*.sim/
+*.pr/
+*_behaze/
+*.qws

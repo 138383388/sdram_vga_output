@@ -1,0 +1,12 @@
+conv1_weight_scale: 383.0644274236051
+conv1_bias_scale: 368.3455491598585
+
+conv2_weight_scale: 222.74594755078988
+conv2_bias_scale: 486.26914723204897
+
+fc1_weight_scale: 113.81368392421689
+fc1_bias_scale: 382.64180116047487
+
+fc2_weight_scale: 185.21283608787374
+fc2_bias_scale: 445.89464198736107
+
